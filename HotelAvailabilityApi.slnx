@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="HotelAvailability.Api/HotelAvailability.Api.csproj" />
+  <Project Path="HotelAvailability.Tests/HotelAvailability.Tests.csproj" />
+</Solution>
