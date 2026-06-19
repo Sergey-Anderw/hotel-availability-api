@@ -24,7 +24,7 @@ The API will provide:
 - ProblemDetails for API errors
 - Dependency Injection
 - Async/await and CancellationToken
-- In-memory mock data
+- Deterministic in-memory data
 
 ## Status
 
