@@ -10,6 +10,9 @@ public sealed record CatalogHotel(
 public sealed record CatalogRoom(
     string RoomId,
     string Name,
+    int MaxAdults,
+    int MaxChildren,
+    int MaxInfants,
     int MaxOccupancy,
     IReadOnlyList<CatalogRatePlan> RatePlans);
 

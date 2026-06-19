@@ -12,5 +12,5 @@ public sealed record SearchAvailabilityHttpRequest
 
     public int Adults { get; init; }
 
-    public int[]? ChildrenAges { get; init; }
+    public int[]? ChildAges { get; init; }
 }

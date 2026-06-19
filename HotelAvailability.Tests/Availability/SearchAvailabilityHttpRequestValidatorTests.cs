@@ -83,21 +83,21 @@ public sealed class SearchAvailabilityHttpRequestValidatorTests
     [Fact]
     public void Validate_WhenChildAgeIsBelowZero_ReturnsValidationError()
     {
-        var request = CreateRequest(childrenAges: [-1]);
+        var request = CreateRequest(childAges: [-1]);
 
         var result = validator.Validate(request);
 
-        AssertInvalidProperty(result, "childrenAges");
+        AssertInvalidProperty(result, "childAges");
     }
 
     [Fact]
     public void Validate_WhenChildAgeIsAboveSeventeen_ReturnsValidationError()
     {
-        var request = CreateRequest(childrenAges: [18]);
+        var request = CreateRequest(childAges: [18]);
 
         var result = validator.Validate(request);
 
-        AssertInvalidProperty(result, "childrenAges");
+        AssertInvalidProperty(result, "childAges");
     }
 
     [Fact]
@@ -116,7 +116,7 @@ public sealed class SearchAvailabilityHttpRequestValidatorTests
         DateOnly? checkOut = null,
         int rooms = 1,
         int adults = 2,
-        int[]? childrenAges = null)
+        int[]? childAges = null)
     {
         return new SearchAvailabilityHttpRequest
         {
@@ -125,7 +125,7 @@ public sealed class SearchAvailabilityHttpRequestValidatorTests
             CheckOut = checkOut ?? Today.AddDays(3),
             Rooms = rooms,
             Adults = adults,
-            ChildrenAges = childrenAges
+            ChildAges = childAges
         };
     }
 

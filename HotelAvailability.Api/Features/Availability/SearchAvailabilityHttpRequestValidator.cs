@@ -38,9 +38,9 @@ public class SearchAvailabilityHttpRequestValidator : AbstractValidator<SearchAv
             .WithMessage("Adults must be greater than zero.")
             .OverridePropertyName("adults");
 
-        RuleFor(request => request.ChildrenAges)
+        RuleFor(request => request.ChildAges)
             .Must(ages => ages is null || ages.All(age => age is >= 0 and <= 17))
             .WithMessage("Each child age must be between 0 and 17.")
-            .OverridePropertyName("childrenAges");
+            .OverridePropertyName("childAges");
     }
 }

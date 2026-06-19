@@ -37,7 +37,7 @@ public static class AvailabilityEndpoints
             request.CheckOut,
             request.Rooms,
             request.Adults,
-            request.ChildrenAges ?? []);
+            request.ChildAges ?? []);
 
         var response = await useCase.ExecuteAsync(query, cancellationToken);
         if (response is null)

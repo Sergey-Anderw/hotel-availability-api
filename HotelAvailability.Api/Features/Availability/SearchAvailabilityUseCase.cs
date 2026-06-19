@@ -16,12 +16,25 @@ public sealed class SearchAvailabilityUseCase(
             return null;
         }
 
-        var totalGuests = query.Adults + query.ChildrenAges.Count;
-        var requiredOccupancyPerRoom = (int)Math.Ceiling((double)totalGuests / query.Rooms);
+        var childAges = query.ChildAges;
+        var children = childAges.Count;
+        var infants = childAges.Count(age => age <= 2);
+        var occupancyChildren = childAges.Count(age => age >= 3);
+        var totalGuests = query.Adults + children;
+        var occupancyGuests = query.Adults + occupancyChildren;
+        var requestedRooms = query.Rooms;
+        var requiredAdultsPerRoom = (int)Math.Ceiling((double)query.Adults / requestedRooms);
+        var requiredChildrenPerRoom = (int)Math.Ceiling((double)occupancyChildren / requestedRooms);
+        var requiredInfantsPerRoom = (int)Math.Ceiling((double)infants / requestedRooms);
+        var requiredOccupancyPerRoom = (int)Math.Ceiling((double)occupancyGuests / requestedRooms);
         var nights = query.CheckOut.DayNumber - query.CheckIn.DayNumber;
 
         var availableRooms = hotel.Rooms
-            .Where(room => room.MaxOccupancy >= requiredOccupancyPerRoom)
+            .Where(room =>
+                room.MaxAdults >= requiredAdultsPerRoom &&
+                room.MaxChildren >= requiredChildrenPerRoom &&
+                room.MaxInfants >= requiredInfantsPerRoom &&
+                room.MaxOccupancy >= requiredOccupancyPerRoom)
             .Select(room => MapRoom(room, nights, query.Rooms))
             .ToArray();
 
@@ -32,8 +45,11 @@ public sealed class SearchAvailabilityUseCase(
             query.Rooms,
             new GuestCompositionResponse(
                 query.Adults,
-                query.ChildrenAges,
-                totalGuests),
+                children,
+                infants,
+                childAges,
+                totalGuests,
+                occupancyGuests),
             availableRooms);
     }
 
@@ -46,7 +62,11 @@ public sealed class SearchAvailabilityUseCase(
         return new AvailableRoomResponse(
             room.RoomId,
             room.Name,
-            room.MaxOccupancy,
+            new RoomOccupancyResponse(
+                room.MaxAdults,
+                room.MaxChildren,
+                room.MaxInfants,
+                room.MaxOccupancy),
             ratePlans);
     }
 

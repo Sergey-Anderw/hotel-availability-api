@@ -13,13 +13,16 @@ public sealed record SearchAvailabilityResponse(
 public sealed record AvailableRoomResponse(
     string RoomId,
     string Name,
-    int MaxOccupancy,
+    RoomOccupancyResponse Occupancy,
     IReadOnlyList<RatePlanResponse> RatePlans);
 
 public sealed record GuestCompositionResponse(
     int Adults,
-    IReadOnlyList<int> ChildrenAges,
-    int TotalGuests);
+    int Children,
+    int Infants,
+    IReadOnlyList<int> ChildAges,
+    int TotalGuests,
+    int OccupancyGuests);
 
 public sealed record RatePlanResponse(
     string RatePlanId,

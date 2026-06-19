@@ -6,4 +6,4 @@ public sealed record SearchAvailabilityQuery(
     DateOnly CheckOut,
     int Rooms,
     int Adults,
-    IReadOnlyList<int> ChildrenAges);
+    IReadOnlyList<int> ChildAges);

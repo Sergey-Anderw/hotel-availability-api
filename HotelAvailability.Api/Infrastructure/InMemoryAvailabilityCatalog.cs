@@ -18,6 +18,9 @@ public sealed class InMemoryAvailabilityCatalog : IAvailabilityCatalog
                     new CatalogRoom(
                         RoomId: "standard-double",
                         Name: "Standard Double Room",
+                        MaxAdults: 2,
+                        MaxChildren: 0,
+                        MaxInfants: 1,
                         MaxOccupancy: 2,
                         RatePlans:
                         [
@@ -42,6 +45,9 @@ public sealed class InMemoryAvailabilityCatalog : IAvailabilityCatalog
                     new CatalogRoom(
                         RoomId: "deluxe-double",
                         Name: "Deluxe Double Room",
+                        MaxAdults: 2,
+                        MaxChildren: 1,
+                        MaxInfants: 1,
                         MaxOccupancy: 3,
                         RatePlans:
                         [
@@ -66,6 +72,9 @@ public sealed class InMemoryAvailabilityCatalog : IAvailabilityCatalog
                     new CatalogRoom(
                         RoomId: "family-room",
                         Name: "Family Room",
+                        MaxAdults: 2,
+                        MaxChildren: 2,
+                        MaxInfants: 1,
                         MaxOccupancy: 4,
                         RatePlans:
                         [
