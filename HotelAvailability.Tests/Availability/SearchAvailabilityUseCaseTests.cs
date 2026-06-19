@@ -1,5 +1,3 @@
-using HotelAvailability.Api.Common.Abstractions;
-using HotelAvailability.Api.Common.Results;
 using HotelAvailability.Api.Features.Availability;
 using HotelAvailability.Api.Infrastructure;
 
@@ -19,72 +17,26 @@ public sealed class SearchAvailabilityUseCaseTests
             rooms: 2,
             adults: 2);
 
-        var result = await useCase.ExecuteAsync(query, CancellationToken.None);
+        var response = await useCase.ExecuteAsync(query, CancellationToken.None);
 
-        Assert.True(result.IsSuccess);
-        Assert.NotEmpty(result.Value.AvailableRooms);
+        Assert.NotNull(response);
+        Assert.NotEmpty(response.AvailableRooms);
 
-        var firstRatePlan = result.Value.AvailableRooms[0].RatePlans[0];
+        var firstRatePlan = response.AvailableRooms[0].RatePlans[0];
         Assert.Equal(480.00m, firstRatePlan.TotalPrice.Amount);
         Assert.Equal("EUR", firstRatePlan.TotalPrice.Currency);
         Assert.NotNull(firstRatePlan.CancellationPolicy);
     }
 
     [Fact]
-    public async Task ExecuteAsync_WhenCheckInIsBeforeToday_ReturnsValidationFailure()
-    {
-        var useCase = CreateUseCase(new InMemoryAvailabilityCatalog());
-        var query = CreateQuery(checkIn: Today.AddDays(-1), checkOut: Today.AddDays(2));
-
-        var result = await useCase.ExecuteAsync(query, CancellationToken.None);
-
-        AssertValidationFailure(result, "checkIn");
-    }
-
-    [Fact]
-    public async Task ExecuteAsync_WhenCheckOutIsBeforeOrEqualCheckIn_ReturnsValidationFailure()
-    {
-        var useCase = CreateUseCase(new InMemoryAvailabilityCatalog());
-        var query = CreateQuery(checkIn: Today.AddDays(2), checkOut: Today.AddDays(2));
-
-        var result = await useCase.ExecuteAsync(query, CancellationToken.None);
-
-        AssertValidationFailure(result, "checkOut");
-    }
-
-    [Fact]
-    public async Task ExecuteAsync_WhenStayIsLongerThanOneMonth_ReturnsValidationFailure()
-    {
-        var useCase = CreateUseCase(new InMemoryAvailabilityCatalog());
-        var query = CreateQuery(checkIn: Today.AddDays(1), checkOut: Today.AddDays(1).AddMonths(1).AddDays(1));
-
-        var result = await useCase.ExecuteAsync(query, CancellationToken.None);
-
-        AssertValidationFailure(result, "checkOut");
-    }
-
-    [Fact]
-    public async Task ExecuteAsync_WhenChildAgeIsInvalid_ReturnsValidationFailure()
-    {
-        var useCase = CreateUseCase(new InMemoryAvailabilityCatalog());
-        var query = CreateQuery(childrenAges: [6, 18]);
-
-        var result = await useCase.ExecuteAsync(query, CancellationToken.None);
-
-        AssertValidationFailure(result, "childrenAges");
-    }
-
-    [Fact]
-    public async Task ExecuteAsync_WhenHotelIsUnknown_ReturnsNotFoundFailure()
+    public async Task ExecuteAsync_WhenHotelIsUnknown_ReturnsNull()
     {
         var useCase = CreateUseCase(new InMemoryAvailabilityCatalog());
         var query = CreateQuery(hotelId: "missing-hotel");
 
-        var result = await useCase.ExecuteAsync(query, CancellationToken.None);
+        var response = await useCase.ExecuteAsync(query, CancellationToken.None);
 
-        Assert.True(result.IsFailure);
-        var error = Assert.Single(result.Errors);
-        Assert.Equal(ErrorType.NotFound, error.Type);
+        Assert.Null(response);
     }
 
     [Fact]
@@ -93,15 +45,15 @@ public sealed class SearchAvailabilityUseCaseTests
         var useCase = CreateUseCase(new InMemoryAvailabilityCatalog());
         var query = CreateQuery(rooms: 1, adults: 5);
 
-        var result = await useCase.ExecuteAsync(query, CancellationToken.None);
+        var response = await useCase.ExecuteAsync(query, CancellationToken.None);
 
-        Assert.True(result.IsSuccess);
-        Assert.Empty(result.Value.AvailableRooms);
+        Assert.NotNull(response);
+        Assert.Empty(response.AvailableRooms);
     }
 
     private static SearchAvailabilityUseCase CreateUseCase(IAvailabilityCatalog catalog)
     {
-        return new SearchAvailabilityUseCase(catalog, new FixedClock(Today));
+        return new SearchAvailabilityUseCase(catalog);
     }
 
     private static SearchAvailabilityQuery CreateQuery(
@@ -121,18 +73,4 @@ public sealed class SearchAvailabilityUseCaseTests
             childrenAges ?? []);
     }
 
-    private static void AssertValidationFailure(Result<SearchAvailabilityResponse> result, string expectedField)
-    {
-        Assert.True(result.IsFailure);
-        Assert.Contains(result.Errors, error =>
-            error.Type == ErrorType.Validation &&
-            error.PropertyName == expectedField);
-    }
-
-    private sealed class FixedClock(DateOnly today) : ISystemClock
-    {
-        public DateOnly Today { get; } = today;
-
-        public DateTimeOffset UtcNow { get; } = new(2026, 6, 19, 12, 0, 0, TimeSpan.Zero);
-    }
 }

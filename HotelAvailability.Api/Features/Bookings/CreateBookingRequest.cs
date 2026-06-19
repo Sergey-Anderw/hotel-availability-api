@@ -9,10 +9,10 @@ public sealed record CreateBookingRequest(
     int Rooms,
     int Adults,
     int[]? ChildrenAges,
-    GuestContactRequest Guest);
+    GuestContactRequest GuestContact);
 
 public sealed record GuestContactRequest(
     string FirstName,
     string LastName,
     string Email,
-    string? PhoneNumber);
+    string PhoneNumber);

@@ -1,3 +1,5 @@
+using FluentValidation;
+using HotelAvailability.Api;
 using HotelAvailability.Api.Common.Http;
 using HotelAvailability.Api.Common.Abstractions;
 using HotelAvailability.Api.Features.Availability;
@@ -14,6 +16,7 @@ builder.Services.AddProblemDetails(options =>
     };
 });
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddValidatorsFromAssemblyContaining<AssemblyReference>();
 builder.Services.AddSingleton<ISystemClock, SystemClock>();
 builder.Services.AddSingleton<IAvailabilityCatalog, InMemoryAvailabilityCatalog>();
 builder.Services.AddScoped<IAvailabilitySearchUseCase, SearchAvailabilityUseCase>();
@@ -22,6 +25,8 @@ var app = builder.Build();
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
+
+app.MapApiEndpoints();
 
 app.Run();
 
