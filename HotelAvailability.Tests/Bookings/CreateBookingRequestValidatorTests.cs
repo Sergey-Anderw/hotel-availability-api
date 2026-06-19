@@ -122,6 +122,32 @@ public sealed class CreateBookingRequestValidatorTests
     }
 
     [Fact]
+    public void Validate_WhenPhoneNumberIsValid_PassesPhoneValidation()
+    {
+        var request = CreateRequest(guestContact: CreateGuestContact(phoneNumber: "+34600111222"));
+
+        var result = validator.Validate(request);
+
+        Assert.DoesNotContain(result.Errors, error => error.PropertyName == "guestContact.phoneNumber");
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("600111222")]
+    [InlineData("+34abc")]
+    [InlineData("+012345678")]
+    [InlineData("+123")]
+    [InlineData("+1234567890123456")]
+    public void Validate_WhenPhoneNumberIsInvalid_ReturnsValidationError(string phoneNumber)
+    {
+        var request = CreateRequest(guestContact: CreateGuestContact(phoneNumber: phoneNumber));
+
+        var result = validator.Validate(request);
+
+        AssertInvalidProperty(result, "guestContact.phoneNumber");
+    }
+
+    [Fact]
     public void Validate_WhenRequestIsValid_Passes()
     {
         var request = CreateRequest();
@@ -151,11 +177,20 @@ public sealed class CreateBookingRequestValidatorTests
             rooms,
             adults,
             childAges,
-            guestContact ?? new GuestContactRequest(
-                "Ada",
-                "Lovelace",
-                "ada@example.com",
-                "+123456789"));
+            guestContact ?? CreateGuestContact());
+    }
+
+    private static GuestContactRequest CreateGuestContact(
+        string firstName = "Ada",
+        string lastName = "Lovelace",
+        string email = "ada@example.com",
+        string phoneNumber = "+123456789")
+    {
+        return new GuestContactRequest(
+            firstName,
+            lastName,
+            email,
+            phoneNumber);
     }
 
     private static void AssertInvalidProperty(

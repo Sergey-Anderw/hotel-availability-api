@@ -79,8 +79,11 @@ public class CreateBookingRequestValidator : AbstractValidator<CreateBookingRequ
                 .OverridePropertyName("guestContact.email");
 
             RuleFor(request => request.GuestContact.PhoneNumber)
+                .Cascade(CascadeMode.Stop)
                 .NotEmpty()
-                .WithMessage("Guest phone number is required.")
+                .WithMessage("PhoneNumber is required.")
+                .Matches(@"^\+[1-9]\d{7,14}$")
+                .WithMessage("PhoneNumber must be in international format, for example +34600111222.")
                 .OverridePropertyName("guestContact.phoneNumber");
         });
     }
