@@ -1,4 +1,7 @@
 using HotelAvailability.Api.Common.Http;
+using HotelAvailability.Api.Common.Abstractions;
+using HotelAvailability.Api.Features.Availability;
+using HotelAvailability.Api.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddProblemDetails(options =>
@@ -11,6 +14,9 @@ builder.Services.AddProblemDetails(options =>
     };
 });
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddSingleton<ISystemClock, SystemClock>();
+builder.Services.AddSingleton<IAvailabilityCatalog, InMemoryAvailabilityCatalog>();
+builder.Services.AddScoped<IAvailabilitySearchUseCase, SearchAvailabilityUseCase>();
 
 var app = builder.Build();
 

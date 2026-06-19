@@ -9,10 +9,13 @@ public sealed record NonRefundableCancellationPolicy()
 
 public sealed record FreeCancellationPolicy : CancellationPolicy
 {
-    public FreeCancellationPolicy(DateTimeOffset freeCancellationUntil)
-        : base(CancellationPolicyType.FreeCancellationUntil, freeCancellationUntil)
+    public FreeCancellationPolicy(DateTimeOffset deadline)
+        : base(CancellationPolicyType.FreeCancellationUntil, deadline)
     {
+        Deadline = deadline;
     }
+
+    public DateTimeOffset Deadline { get; }
 }
 
 public enum CancellationPolicyType

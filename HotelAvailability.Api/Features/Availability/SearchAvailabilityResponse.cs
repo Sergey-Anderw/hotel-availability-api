@@ -2,7 +2,7 @@ using HotelAvailability.Api.Domain;
 
 namespace HotelAvailability.Api.Features.Availability;
 
-public sealed record AvailabilityResponse(
+public sealed record SearchAvailabilityResponse(
     string HotelId,
     DateOnly CheckIn,
     DateOnly CheckOut,
@@ -29,5 +29,5 @@ public sealed record RatePlanResponse(
     MealPlan? MealPlan);
 
 public sealed record CancellationPolicyResponse(
-    CancellationPolicyType Type,
+    string Type,
     DateTimeOffset? FreeCancellationUntil);
