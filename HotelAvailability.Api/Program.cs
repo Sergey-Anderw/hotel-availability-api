@@ -4,8 +4,10 @@ using HotelAvailability.Api.Common.Http;
 using HotelAvailability.Api.Common.Abstractions;
 using HotelAvailability.Api.Features.Availability;
 using HotelAvailability.Api.Infrastructure;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails(options =>
 {
     options.CustomizeProblemDetails = ctx =>
@@ -25,6 +27,12 @@ var app = builder.Build();
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+    app.MapScalarApiReference();
+}
 
 app.MapApiEndpoints();
 

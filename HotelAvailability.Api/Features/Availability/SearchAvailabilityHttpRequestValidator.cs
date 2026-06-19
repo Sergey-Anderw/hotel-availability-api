@@ -14,8 +14,6 @@ public class SearchAvailabilityHttpRequestValidator : AbstractValidator<SearchAv
 
         RuleFor(request => request.CheckIn)
             .Cascade(CascadeMode.Stop)
-            .NotEmpty()
-            .WithMessage("CheckIn is required.")
             .GreaterThanOrEqualTo(systemClock.Today)
             .WithMessage("CheckIn must be today or later.")
             .LessThanOrEqualTo(systemClock.Today.AddYears(1))
@@ -24,8 +22,6 @@ public class SearchAvailabilityHttpRequestValidator : AbstractValidator<SearchAv
 
         RuleFor(request => request.CheckOut)
             .Cascade(CascadeMode.Stop)
-            .NotEmpty()
-            .WithMessage("CheckOut is required.")
             .GreaterThan(request => request.CheckIn)
             .WithMessage("CheckOut must be after CheckIn.")
             .Must((request, checkOut) => checkOut <= request.CheckIn.AddMonths(1))
