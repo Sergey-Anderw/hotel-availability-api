@@ -37,6 +37,7 @@ ScaffoldingReadMe.txt
 *.snupkg
 
 .vs/
+.vscode/
 
 # dotenv environment variables file
 .env
@@ -45,6 +46,8 @@ ScaffoldingReadMe.txt
 ~$*
 *~
 CodeCoverage/
+.run-api.err.log
+.run-api.out.log
 
 # MSBuild Binary and Structured Log
 *.binlog
