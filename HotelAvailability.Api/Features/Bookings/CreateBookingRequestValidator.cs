@@ -24,8 +24,6 @@ public class CreateBookingRequestValidator : AbstractValidator<CreateBookingRequ
 
         RuleFor(request => request.CheckIn)
             .Cascade(CascadeMode.Stop)
-            .NotEmpty()
-            .WithMessage("CheckIn is required.")
             .GreaterThanOrEqualTo(systemClock.Today)
             .WithMessage("CheckIn must be today or later.")
             .LessThanOrEqualTo(systemClock.Today.AddYears(1))
@@ -34,8 +32,6 @@ public class CreateBookingRequestValidator : AbstractValidator<CreateBookingRequ
 
         RuleFor(request => request.CheckOut)
             .Cascade(CascadeMode.Stop)
-            .NotEmpty()
-            .WithMessage("CheckOut is required.")
             .GreaterThan(request => request.CheckIn)
             .WithMessage("CheckOut must be after CheckIn.")
             .Must((request, checkOut) => checkOut <= request.CheckIn.AddMonths(1))
@@ -52,10 +48,10 @@ public class CreateBookingRequestValidator : AbstractValidator<CreateBookingRequ
             .WithMessage("Adults must be greater than zero.")
             .OverridePropertyName("adults");
 
-        RuleFor(request => request.ChildrenAges)
+        RuleFor(request => request.ChildAges)
             .Must(ages => ages is null || ages.All(age => age is >= 0 and <= 17))
             .WithMessage("Each child age must be between 0 and 17.")
-            .OverridePropertyName("childrenAges");
+            .OverridePropertyName("childAges");
 
         RuleFor(request => request.GuestContact)
             .NotNull()

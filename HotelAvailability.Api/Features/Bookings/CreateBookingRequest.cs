@@ -8,11 +8,5 @@ public sealed record CreateBookingRequest(
     DateOnly CheckOut,
     int Rooms,
     int Adults,
-    int[]? ChildrenAges,
+    int[]? ChildAges,
     GuestContactRequest GuestContact);
-
-public sealed record GuestContactRequest(
-    string FirstName,
-    string LastName,
-    string Email,
-    string PhoneNumber);

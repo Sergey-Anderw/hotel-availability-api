@@ -78,11 +78,11 @@ public sealed class CreateBookingRequestValidatorTests
     [InlineData(18)]
     public void Validate_WhenChildAgeIsInvalid_ReturnsValidationError(int childAge)
     {
-        var request = CreateRequest(childrenAges: [childAge]);
+        var request = CreateRequest(childAges: [childAge]);
 
         var result = validator.Validate(request);
 
-        AssertInvalidProperty(result, "childrenAges");
+        AssertInvalidProperty(result, "childAges");
     }
 
     [Fact]
@@ -139,7 +139,7 @@ public sealed class CreateBookingRequestValidatorTests
         DateOnly? checkOut = null,
         int rooms = 1,
         int adults = 2,
-        int[]? childrenAges = null,
+        int[]? childAges = null,
         GuestContactRequest? guestContact = null)
     {
         return new CreateBookingRequest(
@@ -150,7 +150,7 @@ public sealed class CreateBookingRequestValidatorTests
             checkOut ?? Today.AddDays(3),
             rooms,
             adults,
-            childrenAges,
+            childAges,
             guestContact ?? new GuestContactRequest(
                 "Ada",
                 "Lovelace",
