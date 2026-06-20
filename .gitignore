@@ -36,6 +36,9 @@ ScaffoldingReadMe.txt
 # NuGet Symbol Packages
 *.snupkg
 
+.vs/
+.vscode/
+
 # dotenv environment variables file
 .env
 
@@ -43,6 +46,8 @@ ScaffoldingReadMe.txt
 ~$*
 *~
 CodeCoverage/
+.run-api.err.log
+.run-api.out.log
 
 # MSBuild Binary and Structured Log
 *.binlog
@@ -55,3 +60,8 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# Agent / AI workflow files
+AGENTS.md
+docs/bmad/
+.codex/
