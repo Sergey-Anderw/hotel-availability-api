@@ -3,11 +3,11 @@ using HotelAvailability.Api.Infrastructure;
 
 namespace HotelAvailability.Api.Features.Availability;
 
-public sealed class SearchAvailabilityUseCase(
-    IAvailabilityCatalog availabilityCatalog) : IAvailabilitySearchUseCase
+public sealed class AvailabilityUseCase(
+    IAvailabilityCatalog availabilityCatalog) : IAvailabilityUseCase
 {
-    public async ValueTask<SearchAvailabilityResponse?> ExecuteAsync(
-        SearchAvailabilityQuery query,
+    public async ValueTask<AvailabilityResponse?> ExecuteAsync(
+        AvailabilityQuery query,
         CancellationToken cancellationToken)
     {
         var hotel = await availabilityCatalog.GetHotelAsync(query.HotelId, cancellationToken);
@@ -17,9 +17,7 @@ public sealed class SearchAvailabilityUseCase(
         }
 
         var childAges = query.ChildAges;
-        var children = childAges.Count;
-        var infants = childAges.Count(age => age <= 2);
-        var occupancyChildren = childAges.Count(age => age >= 3);
+        var (children, infants, occupancyChildren) = CountChildren(childAges);
         var totalGuests = query.Adults + children;
         var occupancyGuests = query.Adults + occupancyChildren;
         var requestedRooms = query.Rooms;
@@ -38,7 +36,7 @@ public sealed class SearchAvailabilityUseCase(
             .Select(room => MapRoom(room, nights, query.Rooms))
             .ToArray();
 
-        return new SearchAvailabilityResponse(
+        return new AvailabilityResponse(
             hotel.HotelId,
             query.CheckIn,
             query.CheckOut,
@@ -68,6 +66,27 @@ public sealed class SearchAvailabilityUseCase(
                 room.MaxInfants,
                 room.MaxOccupancy),
             ratePlans);
+    }
+
+    private static (int Children, int Infants, int OccupancyChildren) CountChildren(
+        IReadOnlyList<int> childAges)
+    {
+        var infants = 0;
+        var occupancyChildren = 0;
+
+        foreach (var age in childAges)
+        {
+            if (age <= 2)
+            {
+                infants++;
+            }
+            else
+            {
+                occupancyChildren++;
+            }
+        }
+
+        return (childAges.Count, infants, occupancyChildren);
     }
 
     private static RatePlanResponse MapRatePlan(CatalogRatePlan ratePlan, int nights, int rooms)

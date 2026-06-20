@@ -1,6 +1,6 @@
 namespace HotelAvailability.Api.Features.Availability;
 
-public sealed record SearchAvailabilityQuery(
+public sealed record AvailabilityQuery(
     string HotelId,
     DateOnly CheckIn,
     DateOnly CheckOut,

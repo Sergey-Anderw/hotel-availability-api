@@ -2,7 +2,7 @@ using HotelAvailability.Api.Domain;
 
 namespace HotelAvailability.Api.Features.Availability;
 
-public sealed record SearchAvailabilityResponse(
+public sealed record AvailabilityResponse(
     string HotelId,
     DateOnly CheckIn,
     DateOnly CheckOut,

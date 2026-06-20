@@ -1,6 +1,6 @@
 namespace HotelAvailability.Api.Features.Availability;
 
-public sealed record SearchAvailabilityHttpRequest
+public sealed record AvailabilityRequest
 {
     public string HotelId { get; init; } = string.Empty;
 

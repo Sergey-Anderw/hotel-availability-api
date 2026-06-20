@@ -26,7 +26,7 @@ builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddValidatorsFromAssemblyContaining<AssemblyReference>();
 builder.Services.AddSingleton<ISystemClock, SystemClock>();
 builder.Services.AddSingleton<IAvailabilityCatalog, InMemoryAvailabilityCatalog>();
-builder.Services.AddScoped<IAvailabilitySearchUseCase, SearchAvailabilityUseCase>();
+builder.Services.AddScoped<IAvailabilityUseCase, AvailabilityUseCase>();
 
 var app = builder.Build();
 

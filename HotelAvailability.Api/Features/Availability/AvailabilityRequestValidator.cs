@@ -3,9 +3,9 @@ using HotelAvailability.Api.Common.Abstractions;
 
 namespace HotelAvailability.Api.Features.Availability;
 
-public class SearchAvailabilityHttpRequestValidator : AbstractValidator<SearchAvailabilityHttpRequest>
+public class AvailabilityRequestValidator : AbstractValidator<AvailabilityRequest>
 {
-    public SearchAvailabilityHttpRequestValidator(ISystemClock systemClock)
+    public AvailabilityRequestValidator(ISystemClock systemClock)
     {
         RuleFor(request => request.HotelId)
             .NotEmpty()
